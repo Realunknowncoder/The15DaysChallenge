@@ -1,0 +1,116 @@
+[gd_scene format=3 uid="uid://drscownleckht"]
+
+[ext_resource type="Script" uid="uid://d2ybq5xj0y04r" path="res://scripts/spinwheel.gd" id="1_ps1bv"]
+[ext_resource type="Texture2D" uid="uid://53fmox5fhecl" path="res://assets/world map/wheel.png" id="2_70oe1"]
+[ext_resource type="Texture2D" uid="uid://bcwef7m2rdipd" path="res://assets/world map/curtain_stage.png" id="2_ajnij"]
+[ext_resource type="Texture2D" uid="uid://cbaq6ielw6flr" path="res://assets/player/tools.png" id="3_70oe1"]
+[ext_resource type="Texture2D" uid="uid://dvfrfdp7chnkx" path="res://assets/world map/pointer.png" id="3_ajnij"]
+
+[sub_resource type="Gradient" id="Gradient_dagmb"]
+colors = PackedColorArray(0.3717441, 0.03696061, 0.0208906, 1, 0.96939594, 0.4540025, 0.39243242, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_4kxuq"]
+gradient = SubResource("Gradient_dagmb")
+fill = 1
+fill_from = Vector2(0.5347826, 0.526087)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4kxuq"]
+size = Vector2(6.500001, 3.466662)
+
+[node name="Node2D" type="Node2D" unique_id=1764772948]
+script = ExtResource("1_ps1bv")
+move_up_amount = 60.0
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1418755540]
+color = Color(0.4200167, 0.12180894, 0.039815538, 1)
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1660885411]
+offset_right = 1152.0
+offset_bottom = 655.0
+color = Color(0.4525683, 0.09547316, 0.11258165, 1)
+
+[node name="CurtainStage" type="Sprite2D" parent="ColorRect" unique_id=1602662935]
+position = Vector2(551.5, 296.5)
+scale = Vector2(9.726563, 5.195312)
+texture = ExtResource("2_ajnij")
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=2040096460]
+position = Vector2(576.5, 322.99997)
+scale = Vector2(18.078125, 10.312499)
+texture = SubResource("GradientTexture2D_4kxuq")
+
+[node name="Wheel" type="Sprite2D" parent="." unique_id=202387984]
+position = Vector2(579.00006, 405.00003)
+scale = Vector2(27.09, 27.09)
+texture = ExtResource("2_70oe1")
+
+[node name="axe2" type="Sprite2D" parent="Wheel" unique_id=1069637941]
+position = Vector2(-4.900002, -0.5000006)
+scale = Vector2(0.26666668, 0.26666668)
+texture = ExtResource("3_70oe1")
+region_enabled = true
+region_rect = Rect2(0, 80, 16, 16)
+
+[node name="pickaxe2" type="Sprite2D" parent="Wheel" unique_id=1673456366]
+position = Vector2(4.6999984, -0.90000063)
+scale = Vector2(0.26666668, 0.26666668)
+texture = ExtResource("3_70oe1")
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+
+[node name="sword2" type="Sprite2D" parent="Wheel" unique_id=687424041]
+position = Vector2(0.13333178, 4.0666666)
+scale = Vector2(0.26666668, 0.26666668)
+texture = ExtResource("3_70oe1")
+region_enabled = true
+region_rect = Rect2(0, 32, 16, 16)
+
+[node name="megatool2" type="Sprite2D" parent="Wheel" unique_id=714972214]
+position = Vector2(0.3666649, -5.5333343)
+scale = Vector2(0.26666668, 0.26666668)
+texture = ExtResource("3_70oe1")
+region_enabled = true
+region_rect = Rect2(144, 112, 16, 16)
+
+[node name="megatool" type="Area2D" parent="Wheel" unique_id=217479374]
+position = Vector2(0, -9.536743e-07)
+
+[node name="CollisionShape2D" type="CollisionPolygon2D" parent="Wheel/megatool" unique_id=2084448436]
+position = Vector2(0.1333313, -4.800001)
+polygon = PackedVector2Array(-2.1333332, -3.1999993, 1.833334, -3.166666, 3.833334, -2.0666661, 3.7666664, -1.2333326, 3.166666, -1.5333328, 3.8000011, -1.1999993, 3, -1.2333326, 2.5666676, -0.73333263, 2.0333328, 0.16666698, 1.4666672, 1.000001, -2, -0.16666603, 1.4666672, 1.000001, 1.3666668, 1.7333345, -1.1333332, 1.833334, -1.1333332, -0.19999981, -2.5, -0.2666664, -3.1333332, -1.1999993, -4.1000004, -1.166666, -4.133333, -2.1333327)
+
+[node name="axe" type="Area2D" parent="Wheel" unique_id=2114908952]
+position = Vector2(0, -9.536743e-07)
+
+[node name="CollisionShape2D" type="CollisionPolygon2D" parent="Wheel/axe" unique_id=274495472]
+position = Vector2(-4.633336, -1.3000002)
+polygon = PackedVector2Array(1.500001, -4.666667, 0.46666718, -4.666667, -0.19999981, -4.666667, -0.86666584, -4.3, -1.833333, -3.666667, -2.2666664, -2.6999998, -2.3999996, -0.9333334, -3.3000002, -0.7666664, -3.4333334, 3.2333336, -2.3666668, 3.2333336, -1.3999996, 3.2333336, -2.333333, 5.366667, -0.33333302, 5.200001, 3.666667, 1.0666666, 3.6333342, -1.6000004)
+
+[node name="pickaxe" type="Area2D" parent="Wheel" unique_id=1857562853]
+position = Vector2(0, -9.536743e-07)
+
+[node name="CollisionShape2D" type="CollisionPolygon2D" parent="Wheel/pickaxe" unique_id=483641502]
+position = Vector2(4.999998, -1.5)
+polygon = PackedVector2Array(-1.1333332, -5.233334, 0.56666756, -3.7000008, 2.7333336, -0.6000004, 2.7333336, 3.333333, 0.46666718, 5.833333, -3.6000004, 1.3999996, -3.3999996, -2.2333336)
+
+[node name="sword" type="Area2D" parent="Wheel" unique_id=1791439262]
+position = Vector2(0, -9.536743e-07)
+
+[node name="CollisionShape2D" type="CollisionPolygon2D" parent="Wheel/sword" unique_id=1392102413]
+position = Vector2(-0.20000267, 4.8)
+polygon = PackedVector2Array(-0.8666668, -4.8, -5.299999, -0.43333435, -1.8666668, 2.9666672, 2.166668, 3.2000008, 5.5666676, -0.43333435, 1.5333347, -4.9000006)
+
+[node name="Pointer" type="Sprite2D" parent="." unique_id=1371724363]
+position = Vector2(582, 143)
+scale = Vector2(40, 40)
+texture = ExtResource("3_ajnij")
+
+[node name="Area2D" type="Area2D" parent="Pointer" unique_id=1638758778]
+position = Vector2(-0.074998856, 6.55)
+scale = Vector2(0.74999994, 0.74999994)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pointer/Area2D" unique_id=1907366058]
+position = Vector2(0.13333155, -11.133334)
+shape = SubResource("RectangleShape2D_4kxuq")
+
+[connection signal="area_entered" from="Pointer/Area2D" to="." method="_on_area_2d_area_entered"]

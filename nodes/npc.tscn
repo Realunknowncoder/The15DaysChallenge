@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://bhcdqi51ymbsa"]
+
+[ext_resource type="Script" uid="uid://bq1aic3xdtmx3" path="res://scripts/npc.gd" id="1_726di"]
+[ext_resource type="Texture2D" uid="uid://c53ho7ip57myq" path="res://assets/world map/Man - Basic Animations - 1000 - Pixel Gnome.png" id="1_wup5y"]
+[ext_resource type="FontFile" uid="uid://b3dh5fu30a1se" path="res://pixelart.ttf" id="3_8oqy7"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aj32t"]
+atlas = ExtResource("1_wup5y")
+region = Rect2(0, 0, 800, 640)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o643n"]
+atlas = ExtResource("1_wup5y")
+region = Rect2(800, 0, 800, 640)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4kxuq"]
+animations = [{
+"frames": [{
+"duration": 10.0,
+"texture": SubResource("AtlasTexture_aj32t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o643n")
+}],
+"loop": 1,
+"name": &"man",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mti6b"]
+size = Vector2(173, 305)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_4kxuq"]
+radius = 664.50885
+
+[node name="StaticBody2D" type="StaticBody2D" unique_id=1428633171]
+script = ExtResource("1_726di")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=831867862]
+sprite_frames = SubResource("SpriteFrames_4kxuq")
+animation = &"man"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2036804194]
+position = Vector2(4.5, 7.5)
+shape = SubResource("RectangleShape2D_mti6b")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1309607674]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=376240351]
+shape = SubResource("CircleShape2D_4kxuq")
+
+[node name="Label" type="Label" parent="." unique_id=1362343199]
+visible = false
+offset_left = -602.0
+offset_top = -278.0
+offset_right = 695.0
+offset_bottom = -144.0
+theme_override_fonts/font = ExtResource("3_8oqy7")
+theme_override_font_sizes/font_size = 100
+text = "press e to interact:"
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]

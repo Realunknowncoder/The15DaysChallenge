@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://drutw1o2q5lvg"]
+
+[ext_resource type="Script" uid="uid://r5q4wt1hphwv" path="res://scripts/mushrom.gd" id="1_bi523"]
+[ext_resource type="Texture2D" uid="uid://d32ld2gkdrp0e" path="res://assets/world map/planted.png" id="2_qowxe"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6ifw2"]
+size = Vector2(16, 14.999997)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rqo4c"]
+atlas = ExtResource("2_qowxe")
+region = Rect2(0, 256, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kac55"]
+atlas = ExtResource("2_qowxe")
+region = Rect2(48, 256, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_mti6b"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rqo4c")
+}],
+"loop": 1,
+"name": &"broken",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kac55")
+}],
+"loop": 1,
+"name": &"full",
+"speed": 5.0
+}]
+
+[node name="StaticBody2D" type="StaticBody2D" unique_id=1225862578]
+scale = Vector2(3, 3)
+script = ExtResource("1_bi523")
+
+[node name="the shape" type="CollisionShape2D" parent="." unique_id=1045658954]
+position = Vector2(0, 16.500004)
+shape = SubResource("RectangleShape2D_6ifw2")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1658401125]
+position = Vector2(0, 16.500004)
+collision_layer = 4026531840
+collision_mask = 4026531840
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Area2D" unique_id=925857151]
+z_index = 30
+shape = SubResource("RectangleShape2D_6ifw2")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=698471757]
+modulate = Color(0.163762, 0.11925102, 0.30519122, 1)
+z_index = 16
+position = Vector2(0, 16)
+scale = Vector2(3, 3)
+emitting = false
+amount = 10
+lifetime = 0.2
+one_shot = true
+explosiveness = 0.5
+direction = Vector2(0, 100)
+spread = 180.0
+gravity = Vector2(0, 100)
+initial_velocity_min = 50.0
+initial_velocity_max = 50.0
+scale_amount_min = 5.0
+scale_amount_max = 5.0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=313516881]
+y_sort_enabled = true
+position = Vector2(0, 16.666666)
+sprite_frames = SubResource("SpriteFrames_mti6b")
+animation = &"broken"
+autoplay = "full"
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]

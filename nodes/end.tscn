@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://cns3q56t8lwlj"]
+
+[ext_resource type="Script" uid="uid://8ym0ncuee62d" path="res://scripts/MENU.gd" id="1_7il1t"]
+[ext_resource type="FontFile" uid="uid://b3dh5fu30a1se" path="res://pixelart.ttf" id="2_ejqht"]
+
+[node name="Node2D" type="Node2D" unique_id=562324048]
+script = ExtResource("1_7il1t")
+
+[node name="Label" type="Label" parent="." unique_id=1174180807]
+z_index = 3
+offset_left = 253.0
+offset_top = 65.0
+offset_right = 925.0
+offset_bottom = 132.0
+theme_override_fonts/font = ExtResource("2_ejqht")
+theme_override_font_sizes/font_size = 48
+text = "congratulations!!!
+
+
+
+
+you have proved
+ youre survival
+ instintc to all the
+ world"
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1772152562]
+offset_right = 1151.0
+offset_bottom = 643.0
+color = Color(0.21414226, 0.13284037, 0, 1)
